@@ -1837,116 +1837,145 @@ class _ProductsWorkspaceState extends State<_ProductsWorkspace> {
 
   Widget _buildProductsBody(double screenWidth) {
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-      key: ValueKey(_refreshKey),
-      stream: FirebaseFirestore.instance.collection('products').snapshots(),
-      builder: (context, snapshot) {
-        if (snapshot.hasError) {
+      stream: FirebaseFirestore.instance.collection('categories').snapshots(),
+      builder: (context, categorySnapshot) {
+        if (categorySnapshot.hasError) {
           return _stateCard(
             icon: Icons.cloud_off_outlined,
-            title: 'Unable to load products',
+            title: 'Unable to load categories',
             message: 'Please check your connection and try again.',
-            action: FilledButton.icon(
-              onPressed: _startAdding,
-              icon: const Icon(Icons.add_rounded),
-              label: const Text('Add product'),
-            ),
           );
         }
-        if (!snapshot.hasData) {
+        if (!categorySnapshot.hasData) {
           return const Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                  width: 30,
-                  height: 30,
-                  child: CircularProgressIndicator(strokeWidth: 2.5, color: _blue),
-                ),
-                SizedBox(height: 14),
-                Text(
-                  'Loading products...',
-                  style: TextStyle(color: _muted, fontWeight: FontWeight.w600),
-                ),
-              ],
-            ),
+            child: CircularProgressIndicator(strokeWidth: 2.5, color: _blue),
           );
         }
 
-        final docs = snapshot.data!.docs;
-        final categories = <String>{'All categories'};
-        for (final doc in docs) {
-          final value = (doc.data()['category'] ?? 'General').toString().trim();
-          categories.add(value.isEmpty ? 'General' : value);
+        // Use the Categories collection as the source of truth. Also retain
+        // category names already stored on products for older catalog records.
+        final categoryNames = <String>{'General'};
+        for (final doc in categorySnapshot.data!.docs) {
+          final name = (doc.data()['name'] ?? '').toString().trim();
+          if (name.isNotEmpty) categoryNames.add(name);
         }
-        final categoryOptions = categories.toList()..sort();
-        categoryOptions.remove('All categories');
-        categoryOptions.insert(0, 'All categories');
-        final editorCategoryOptions = categoryOptions
-            .where((category) => category != 'All categories')
-            .toSet()
-            .toList()
-          ..add('General');
-        editorCategoryOptions.sort();
-        final selectedCategory = categoryOptions.contains(_categoryFilter)
-            ? _categoryFilter
-            : 'All categories';
 
-        final query = _searchController.text.trim().toLowerCase();
-        final visibleDocs = docs.where((doc) {
-          final data = doc.data();
-          final category = (data['category'] ?? 'General').toString().toLowerCase();
-          final name = (data['name'] ?? data['title'] ?? doc.id).toString().toLowerCase();
-          final price = (data['price'] ?? '').toString().toLowerCase();
-          final matchesQuery = query.isEmpty ||
-              name.contains(query) ||
-              category.contains(query) ||
-              price.contains(query);
-          final matchesCategory = selectedCategory == 'All categories' ||
-              (data['category'] ?? 'General').toString() == selectedCategory;
-          return matchesQuery && matchesCategory;
-        }).toList();
-
-        final showSplit = screenWidth >= 1120 && !_mobileEditorOpen;
-        if (showSplit) {
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                flex: 5,
-                child: _buildProductListPane(
-                  docs: visibleDocs,
-                  total: docs.length,
-                  categories: categoryOptions,
-                  selectedCategory: selectedCategory,
-                  width: screenWidth,
+        return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+          key: ValueKey(_refreshKey),
+          stream: FirebaseFirestore.instance.collection('products').snapshots(),
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              return _stateCard(
+                icon: Icons.cloud_off_outlined,
+                title: 'Unable to load products',
+                message: 'Please check your connection and try again.',
+                action: FilledButton.icon(
+                  onPressed: _startAdding,
+                  icon: const Icon(Icons.add_rounded),
+                  label: const Text('Add product'),
                 ),
-              ),
-              if (_desktopEditorOpen)
-                Expanded(
-                  flex: 7,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(0, 18, 22, 18),
-                    child: _buildEditorPanel(categories: editorCategoryOptions),
+              );
+            }
+            if (!snapshot.hasData) {
+              return const Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox(
+                      width: 30,
+                      height: 30,
+                      child: CircularProgressIndicator(strokeWidth: 2.5, color: _blue),
+                    ),
+                    SizedBox(height: 14),
+                    Text(
+                      'Loading products...',
+                      style: TextStyle(color: _muted, fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ),
+              );
+            }
+
+            final docs = snapshot.data!.docs;
+            for (final doc in docs) {
+              final value = (doc.data()['category'] ?? '').toString().trim();
+              if (value.isNotEmpty) categoryNames.add(value);
+            }
+
+            final sortedCategories = categoryNames.toList()
+              ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+            final categoryOptions = ['All categories', ...sortedCategories];
+            final editorCategoryOptions = List<String>.from(sortedCategories);
+            final selectedCategory = categoryOptions.contains(_categoryFilter)
+                ? _categoryFilter
+                : 'All categories';
+
+            final query = _searchController.text.trim().toLowerCase();
+            final visibleDocs = docs.where((doc) {
+              final data = doc.data();
+              final category = (data['category'] ?? 'General').toString().toLowerCase();
+              final name = (data['name'] ?? data['title'] ?? doc.id).toString().toLowerCase();
+              final price = (data['price'] ?? '').toString().toLowerCase();
+              final matchesQuery = query.isEmpty ||
+                  name.contains(query) ||
+                  category.contains(query) ||
+                  price.contains(query);
+              final matchesCategory = selectedCategory == 'All categories' ||
+                  (data['category'] ?? 'General').toString().trim() == selectedCategory;
+              return matchesQuery && matchesCategory;
+            }).toList();
+
+            final showSplit = screenWidth >= 1120 && !_mobileEditorOpen;
+            if (showSplit) {
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    flex: 5,
+                    child: _buildProductListPane(
+                      docs: visibleDocs,
+                      total: docs.length,
+                      categories: categoryOptions,
+                      selectedCategory: selectedCategory,
+                      width: screenWidth,
+                    ),
                   ),
+                  if (_desktopEditorOpen)
+                    Expanded(
+                      flex: 7,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(0, 18, 22, 18),
+                        child: _buildEditorPanel(categories: editorCategoryOptions),
+                      ),
+                    ),
+                ],
+              );
+            }
+
+            if (_mobileEditorOpen) {
+              return Padding(
+                padding: EdgeInsets.fromLTRB(
+                  screenWidth < 560 ? 12 : 22,
+                  10,
+                  screenWidth < 560 ? 12 : 22,
+                  18,
                 ),
-            ],
-          );
-        }
+                child: _buildEditorPanel(
+                  mobile: true,
+                  categories: editorCategoryOptions,
+                ),
+              );
+            }
 
-        if (_mobileEditorOpen) {
-          return Padding(
-            padding: EdgeInsets.fromLTRB(screenWidth < 560 ? 12 : 22, 10, screenWidth < 560 ? 12 : 22, 18),
-            child: _buildEditorPanel(mobile: true, categories: editorCategoryOptions),
-          );
-        }
-
-        return _buildProductListPane(
-          docs: visibleDocs,
-          total: docs.length,
-          categories: categoryOptions,
-          selectedCategory: selectedCategory,
-          width: screenWidth,
-          fullWidth: true,
+            return _buildProductListPane(
+              docs: visibleDocs,
+              total: docs.length,
+              categories: categoryOptions,
+              selectedCategory: selectedCategory,
+              width: screenWidth,
+              fullWidth: true,
+            );
+          },
         );
       },
     );
