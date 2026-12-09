@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 class AppImage extends StatelessWidget {
   final String? source;
   final BoxFit fit;
+  final bool containSvg;
   final Widget? fallback;
   final Widget? placeholder;
 
@@ -13,9 +14,12 @@ class AppImage extends StatelessWidget {
     super.key,
     required this.source,
     this.fit = BoxFit.cover,
+    this.containSvg = true,
     this.fallback,
     this.placeholder,
   });
+
+  BoxFit get _effectiveFit => (_isSvg && containSvg) ? BoxFit.contain : fit;
 
   bool get _isAsset {
     final value = (source ?? '').trim().replaceAll('\\', '/');
@@ -56,16 +60,17 @@ class AppImage extends StatelessWidget {
     if (_isSvg) {
       return SvgPicture.network(
         url,
-        fit: fit,
+        fit: _effectiveFit,
         placeholderBuilder: (_) =>
             placeholder ??
             const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        errorBuilder: (_, __, ___) => _fallback(context),
       );
     }
 
     return Image.network(
       url,
-      fit: fit,
+      fit: _effectiveFit,
       gaplessPlayback: true,
       // Use the normal Flutter web image pipeline for Firebase download URLs.
       // The HTML-element strategy can stay in a perpetual loading state on
@@ -91,16 +96,17 @@ class AppImage extends StatelessWidget {
       if (_isSvg) {
         return SvgPicture.asset(
           path,
-          fit: fit,
+          fit: _effectiveFit,
           placeholderBuilder: (_) =>
               placeholder ??
               const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+          errorBuilder: (_, __, ___) => _fallback(context),
         );
       }
 
       return Image.asset(
         path,
-        fit: fit,
+        fit: _effectiveFit,
         gaplessPlayback: true,
         errorBuilder: (_, __, ___) => _fallback(context),
       );

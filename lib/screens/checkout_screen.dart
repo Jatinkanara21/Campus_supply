@@ -195,6 +195,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       backgroundColor: cream,
       appBar: AppBar(
         title: const Text('Checkout', style: TextStyle(fontWeight: FontWeight.w900)),
+        actions: CustomerBottomNav.desktopActions(context, activeRoute: '/cart'),
       ),
       body: StreamBuilder<List<Map<String, dynamic>>>(
         stream: FirestoreDatabase.instance.watchCart(uid),
@@ -685,7 +686,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }) {
     return InputDecoration(
       labelText: label,
-      prefixIcon: alignLabelWithHint ? null : Icon(icon, size: 20),
+      prefixIcon: alignLabelWithHint
+          ? Padding(
+              padding: const EdgeInsets.only(bottom: 44),
+              child: Icon(icon, size: 20),
+            )
+          : Icon(icon, size: 20),
       alignLabelWithHint: alignLabelWithHint,
       filled: true,
       fillColor: const Color(0xFFFAF8F3),

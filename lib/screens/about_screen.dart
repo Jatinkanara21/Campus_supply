@@ -25,6 +25,7 @@ class AboutScreen extends StatelessWidget {
           'About Campus Supply',
           style: TextStyle(fontWeight: FontWeight.w900),
         ),
+        actions: CustomerBottomNav.desktopActions(context),
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
@@ -52,7 +53,7 @@ class AboutScreen extends StatelessWidget {
                       const SizedBox(height: 14),
                       LayoutBuilder(
                         builder: (context, cardConstraints) {
-                          final wide = cardConstraints.maxWidth >= 720;
+                          final wide = cardConstraints.maxWidth >= 860;
                           final cards = [
                             _valueCard(
                               icon: Icons.school_outlined,
@@ -198,6 +199,7 @@ class AboutScreen extends StatelessWidget {
                           ],
                         ),
                       ),
+                      const CustomerFooter(),
                     ],
                   ),
                 ),
@@ -247,7 +249,7 @@ class AboutScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 15),
                 const Text(
-                  'Create more.\\nSpend less.',
+                  'Create more.\nSpend less.',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 30,
@@ -268,23 +270,21 @@ class AboutScreen extends StatelessWidget {
               ],
             ),
           ),
-          if (showArtwork) ...[
-            const SizedBox(width: 16),
-            Container(
-              width: 118,
-              height: 118,
-              decoration: BoxDecoration(
-                color: const Color(0x22FFFFFF),
-                borderRadius: BorderRadius.circular(25),
-                border: Border.all(color: const Color(0x44FFFFFF)),
-              ),
-              child: const Icon(
-                Icons.school_outlined,
-                color: yellow,
-                size: 62,
-              ),
+          const SizedBox(width: 14),
+          Container(
+            width: showArtwork ? 118 : 68,
+            height: showArtwork ? 118 : 68,
+            decoration: BoxDecoration(
+              color: const Color(0x22FFFFFF),
+              borderRadius: BorderRadius.circular(showArtwork ? 25 : 18),
+              border: Border.all(color: const Color(0x44FFFFFF)),
             ),
-          ],
+            child: Icon(
+              Icons.school_outlined,
+              color: yellow,
+              size: showArtwork ? 62 : 34,
+            ),
+          ),
         ],
       ),
     );

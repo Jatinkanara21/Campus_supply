@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../widgets/customer_bottom_nav.dart';
 import '../services/auth_service.dart';
 import '../widgets/campus_logo.dart';
 
@@ -138,6 +137,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                           const SizedBox(height: 18),
                           Center(child: TextButton(onPressed: () => Navigator.pushReplacementNamed(context, '/login'), child: const Text('Already have an account? Sign in'))),
+                          Center(
+                            child: TextButton.icon(
+                              onPressed: () => Navigator.pushNamedAndRemoveUntil(context, '/home', (_) => false),
+                              icon: const Icon(Icons.storefront_outlined, size: 16),
+                              label: const Text('Browse store'),
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -148,7 +154,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: const CustomerBottomNav(),
     );
   }
 

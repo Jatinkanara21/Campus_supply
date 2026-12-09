@@ -44,6 +44,7 @@ class FaqScreen extends StatelessWidget {
           'FAQ',
           style: TextStyle(fontWeight: FontWeight.w900),
         ),
+        actions: CustomerBottomNav.desktopActions(context),
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
@@ -89,6 +90,7 @@ class FaqScreen extends StatelessWidget {
 
                         return Container(
                           margin: const EdgeInsets.only(bottom: 10),
+                          clipBehavior: Clip.antiAlias,
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(17),
@@ -220,6 +222,7 @@ class FaqScreen extends StatelessWidget {
                           ],
                         ),
                       ),
+                      const CustomerFooter(),
                     ],
                   ),
                 ),

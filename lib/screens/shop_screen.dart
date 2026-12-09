@@ -80,24 +80,7 @@ class _ShopScreenState extends State<ShopScreen> {
             ),
           ],
         ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 16),
-            child: _ShopActionButton(
-              icon: Icons.favorite_border_rounded,
-              tooltip: 'Wishlist',
-              onTap: () => Navigator.pushNamed(context, '/wishlist'),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(left: 2, right: 14, top: 16, bottom: 16),
-            child: _ShopActionButton(
-              icon: Icons.shopping_bag_outlined,
-              tooltip: 'Cart',
-              onTap: () => Navigator.pushNamed(context, '/cart'),
-            ),
-          ),
-        ],
+        actions: CustomerBottomNav.desktopActions(context, activeRoute: '/shop'),
       ),
       body: StreamBuilder<List<Map<String, dynamic>>>(
         stream: FirestoreDatabase.instance.watchCategories(),
@@ -415,33 +398,28 @@ class _ShopScreenState extends State<ShopScreen> {
                             ],
                           ),
                           const SizedBox(height: 12),
-                          SizedBox(
-                            height: 44,
-                            child: ListView.separated(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: categoryNames.length,
-                              separatorBuilder: (_, __) => const SizedBox(width: 8),
-                              itemBuilder: (_, i) {
-                                final name = categoryNames[i];
-                                final selected = name == category;
-                                return ChoiceChip(
-                                  showCheckmark: false,
-                                  label: Text(name),
-                                  selected: selected,
-                                  onSelected: (_) => setState(() => category = name),
-                                  selectedColor: blue,
-                                  backgroundColor: Colors.white,
-                                  side: BorderSide(color: selected ? blue : border),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
-                                  labelStyle: TextStyle(
-                                    color: selected ? Colors.white : ink,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 11,
-                                  ),
-                                );
-                              },
-                            ),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: categoryNames.map((name) {
+                              final selected = name == category;
+                              return ChoiceChip(
+                                showCheckmark: false,
+                                label: Text(name),
+                                selected: selected,
+                                onSelected: (_) => setState(() => category = name),
+                                selectedColor: blue,
+                                backgroundColor: Colors.white,
+                                side: BorderSide(color: selected ? blue : border),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                                labelStyle: TextStyle(
+                                  color: selected ? Colors.white : ink,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 11.5,
+                                ),
+                              );
+                            }).toList(),
                           ),
                           const SizedBox(height: 25),
                           Row(
@@ -486,10 +464,11 @@ class _ShopScreenState extends State<ShopScreen> {
                                 crossAxisCount: columns,
                                 crossAxisSpacing: 16,
                                 mainAxisSpacing: 16,
-                                childAspectRatio: columns == 2 ? .60 : columns == 3 ? .73 : .78,
+                                childAspectRatio: columns == 2 ? .58 : .78,
                               ),
                               itemBuilder: (_, i) => _card(context, filtered[i]),
                             ),
+                          const CustomerFooter(),
                         ],
                       ),
                     ),
@@ -572,7 +551,7 @@ class _ShopScreenState extends State<ShopScreen> {
                       Positioned.fill(
                         child: AppImage(
                           source: realPhotoUrl,
-                          fit: BoxFit.contain,
+                          fit: BoxFit.cover,
                           fallback: const Center(
                             child: Icon(Icons.image_not_supported_outlined, color: blue, size: 54),
                           ),
@@ -618,7 +597,7 @@ class _ShopScreenState extends State<ShopScreen> {
                 children: [
                   const Icon(Icons.star_rounded, color: Color(0xFFE0A000), size: 15),
                   const SizedBox(width: 3),
-                  Flexible(
+                  Expanded(
                     child: Text(
                       (p['rating'] ?? 'New').toString(),
                       maxLines: 1,
@@ -626,21 +605,18 @@ class _ShopScreenState extends State<ShopScreen> {
                       style: const TextStyle(color: muted, fontSize: 10.5, fontWeight: FontWeight.w700),
                     ),
                   ),
-                  const Spacer(),
-                  Flexible(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 7),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFEAF2FF),
-                        borderRadius: BorderRadius.circular(11),
-                      ),
-                      child: Text(
-                        price == null ? '₹0' : '₹$price',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.end,
-                        style: const TextStyle(color: blue, fontSize: 14, fontWeight: FontWeight.w900),
-                      ),
+                  const SizedBox(width: 4),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFEAF2FF),
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                    child: Text(
+                      price == null ? '₹0' : '₹$price',
+                      maxLines: 1,
+                      softWrap: false,
+                      style: const TextStyle(color: blue, fontSize: 13, fontWeight: FontWeight.w900),
                     ),
                   ),
                 ],
@@ -669,37 +645,6 @@ class _ShopScreenState extends State<ShopScreen> {
   }
 }
 
-
-class _ShopActionButton extends StatelessWidget {
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onTap;
-
-  const _ShopActionButton({required this.icon, required this.tooltip, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: const BorderSide(color: Color(0xFFE2E8F0)),
-      ),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: SizedBox(
-          width: 42,
-          height: 42,
-          child: Tooltip(
-            message: tooltip,
-            child: Icon(icon, color: const Color(0xFF172554), size: 20),
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 class _ShopMiniIcon extends StatelessWidget {
   final IconData icon;

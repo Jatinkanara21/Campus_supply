@@ -50,13 +50,7 @@ class WishlistScreen extends StatelessWidget {
           'Wishlist',
           style: TextStyle(fontWeight: FontWeight.w900),
         ),
-        actions: [
-          IconButton(
-            tooltip: 'Explore products',
-            onPressed: () => Navigator.pushNamed(context, '/shop'),
-            icon: const Icon(Icons.add_shopping_cart_rounded),
-          ),
-        ],
+        actions: CustomerBottomNav.desktopActions(context, activeRoute: '/wishlist'),
       ),
       body: StreamBuilder<List<Map<String, dynamic>>>(
         stream: FirestoreDatabase.instance.watchWishlist(uid),
@@ -136,12 +130,6 @@ class WishlistScreen extends StatelessWidget {
                             ? 2
                             : 1;
 
-                    final ratio = columns == 1
-                        ? 2.05
-                        : columns == 2
-                            ? 1.32
-                            : 1.08;
-
                     return GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
@@ -150,7 +138,7 @@ class WishlistScreen extends StatelessWidget {
                         crossAxisCount: columns,
                         crossAxisSpacing: 14,
                         mainAxisSpacing: 14,
-                        childAspectRatio: ratio,
+                        mainAxisExtent: columns == 1 ? 156 : 272,
                       ),
                       itemBuilder: (context, index) {
                         final wish = wishes[index];
@@ -197,6 +185,7 @@ class WishlistScreen extends StatelessWidget {
                     _pageHeader(count),
                     const SizedBox(height: 20),
                     child,
+                    const CustomerFooter(),
                   ],
                 ),
               ),
@@ -303,7 +292,7 @@ class WishlistScreen extends StatelessWidget {
       ),
       child: AppImage(
         source: image,
-        fit: BoxFit.contain,
+        fit: BoxFit.cover,
         fallback: const Center(
           child: Icon(Icons.inventory_2_rounded, color: blue, size: 34),
         ),
@@ -410,8 +399,11 @@ class WishlistScreen extends StatelessWidget {
                           );
                         }
                       },
-                icon: const Icon(Icons.shopping_bag_outlined, size: 17),
-                label: const Text('Add to cart'),
+                icon: const Icon(Icons.shopping_bag_outlined, size: 16),
+                label: const FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text('Add to cart', maxLines: 1, softWrap: false),
+                ),
                 style: FilledButton.styleFrom(
                   backgroundColor: blue,
                   minimumSize: const Size(0, 40),

@@ -364,36 +364,38 @@ class _AdminScreenState extends State<AdminScreen> {
         ),
         child: Stack(
           children: [
-            Positioned(
-              right: 30,
-              top: -32,
-              child: Transform.rotate(
-                angle: -0.7,
-                child: Container(
-                  width: 40,
-                  height: 150,
-                  decoration: BoxDecoration(
-                    color: const Color(0x267DB4FF),
-                    borderRadius: BorderRadius.circular(24),
+            if (!compact) ...[
+              Positioned(
+                right: 30,
+                top: -32,
+                child: Transform.rotate(
+                  angle: -0.7,
+                  child: Container(
+                    width: 40,
+                    height: 150,
+                    decoration: BoxDecoration(
+                      color: const Color(0x267DB4FF),
+                      borderRadius: BorderRadius.circular(24),
+                    ),
                   ),
                 ),
               ),
-            ),
-            Positioned(
-              right: -4,
-              bottom: -48,
-              child: Transform.rotate(
-                angle: -0.7,
-                child: Container(
-                  width: 32,
-                  height: 132,
-                  decoration: BoxDecoration(
-                    color: const Color(0x267DB4FF),
-                    borderRadius: BorderRadius.circular(20),
+              Positioned(
+                right: -4,
+                bottom: -48,
+                child: Transform.rotate(
+                  angle: -0.7,
+                  child: Container(
+                    width: 32,
+                    height: 132,
+                    decoration: BoxDecoration(
+                      color: const Color(0x267DB4FF),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
                   ),
                 ),
               ),
-            ),
+            ],
             Row(
               children: [
                 Container(
@@ -477,15 +479,15 @@ class _AdminScreenState extends State<AdminScreen> {
                       children: [
                         _buildWelcomeBanner(width),
                         const SizedBox(height: 22),
-                        GridView.count(
-                          crossAxisCount: statColumns,
+                        GridView(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          crossAxisSpacing: 14,
-                          mainAxisSpacing: 14,
-                          childAspectRatio: statColumns == 4
-                              ? 1.42
-                              : (statColumns == 2 ? (width < 500 ? 1.12 : 1.4) : 3.0),
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: statColumns,
+                            crossAxisSpacing: 14,
+                            mainAxisSpacing: 14,
+                            mainAxisExtent: statColumns == 1 ? 96 : 124,
+                          ),
                           children: [
                             _metric(
                               products.data?.docs.length.toString() ?? '0',
@@ -674,13 +676,15 @@ class _AdminScreenState extends State<AdminScreen> {
           LayoutBuilder(
             builder: (context, constraints) {
               final columns = constraints.maxWidth >= 430 ? 2 : 1;
-              return GridView.count(
-                crossAxisCount: columns,
+              return GridView(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: columns == 2 ? 2.45 : 4.3,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: columns,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  mainAxisExtent: 84,
+                ),
                 children: [
                   _menu(context, Icons.inventory_2_outlined, 'Products', 'Add, edit and remove items', AdminSection.products),
                   _menu(context, Icons.grid_view_rounded, 'Categories', 'Organize your catalog', AdminSection.categories),

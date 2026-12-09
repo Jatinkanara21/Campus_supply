@@ -32,4 +32,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/image/
+    - assets/image/products/
     - assets/images/
+    - assets/images/products/

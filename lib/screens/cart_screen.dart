@@ -26,14 +26,7 @@ class CartScreen extends StatelessWidget {
       backgroundColor: cream,
       appBar: AppBar(
         title: const Text('Your bag', style: TextStyle(fontWeight: FontWeight.w900)),
-        actions: [
-          IconButton(
-            tooltip: 'Continue shopping',
-            onPressed: () => Navigator.pushNamed(context, '/shop'),
-            icon: const Icon(Icons.add_shopping_cart_rounded),
-          ),
-          const SizedBox(width: 6),
-        ],
+        actions: CustomerBottomNav.desktopActions(context, activeRoute: '/cart'),
       ),
       body: StreamBuilder<List<Map<String, dynamic>>>(
         stream: FirestoreDatabase.instance.watchCart(uid),
@@ -112,6 +105,7 @@ class CartScreen extends StatelessWidget {
                           _heading(totalUnits, cart.length),
                           const SizedBox(height: 22),
                           ...sections,
+                          const CustomerFooter(),
                         ],
                       ),
                     ),

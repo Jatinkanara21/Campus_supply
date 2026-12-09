@@ -566,7 +566,15 @@ class AdminManagementScreen extends StatelessWidget {
         break;
     }
 
-    final imageUrl = (data['imageUrl'] ?? '').toString().trim();
+    final imageUrl = (data['imageUrl'] ?? data['image'] ?? '').toString().trim();
+    final lowerName = name.toLowerCase();
+    final fallbackAsset = lowerName.contains('exam')
+        ? 'assets/image/products/calculator.svg'
+        : lowerName.contains('campus') || lowerName.contains('daily')
+            ? 'assets/image/products/backpack.svg'
+            : lowerName.contains('study')
+                ? 'assets/image/products/lamp.svg'
+                : 'assets/image/products/notebook.svg';
     final role = (data['role'] ?? 'user').toString().toLowerCase();
     final status = (data['status'] ?? 'pending').toString();
     final rating = (data['rating'] ?? '').toString();
@@ -2139,7 +2147,15 @@ class _ProductsWorkspaceState extends State<_ProductsWorkspace> {
     final price = (data['price'] ?? '-').toString();
     final rawCategory = (data['category'] ?? 'General').toString().trim();
     final category = rawCategory.isEmpty ? 'General' : rawCategory;
-    final imageUrl = (data['imageUrl'] ?? '').toString().trim();
+    final imageUrl = (data['imageUrl'] ?? data['image'] ?? '').toString().trim();
+    final lowerName = name.toLowerCase();
+    final fallbackAsset = lowerName.contains('exam')
+        ? 'assets/image/products/calculator.svg'
+        : lowerName.contains('campus') || lowerName.contains('daily')
+            ? 'assets/image/products/backpack.svg'
+            : lowerName.contains('study')
+                ? 'assets/image/products/lamp.svg'
+                : 'assets/image/products/notebook.svg';
     final stock = int.tryParse((data['stock'] ?? 0).toString()) ?? 0;
     final selected = _editingDoc?.id == doc.id;
     final imageSize = compact ? 66.0 : 78.0;
@@ -2170,7 +2186,7 @@ class _ProductsWorkspaceState extends State<_ProductsWorkspace> {
                 child: imageUrl.isNotEmpty
                     ? AppImage(
                         source: imageUrl,
-                        fit: BoxFit.contain,
+                        fit: BoxFit.cover,
                         fallback: const Center(
                           child: Icon(Icons.image_not_supported_outlined, color: _blue, size: 25),
                         ),
@@ -3177,7 +3193,7 @@ class _CategoriesWorkspaceState extends State<_CategoriesWorkspace> {
               onPressed: () => setState(() => _refreshKey++),
               icon: const Icon(Icons.refresh_rounded, color: _blue),
             )
-          else ...[
+          else
             OutlinedButton.icon(
               onPressed: () => setState(() => _refreshKey++),
               icon: const Icon(Icons.refresh_rounded, size: 18),
@@ -3190,20 +3206,6 @@ class _CategoriesWorkspaceState extends State<_CategoriesWorkspace> {
                 padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 14),
               ),
             ),
-            const SizedBox(width: 12),
-            FilledButton.icon(
-              onPressed: _startAdding,
-              icon: const Icon(Icons.add_rounded, size: 19),
-              label: const Text('Add category'),
-              style: FilledButton.styleFrom(
-                backgroundColor: _blue,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 14),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
-                textStyle: const TextStyle(fontWeight: FontWeight.w800),
-              ),
-            ),
-          ],
         ],
       ),
     );
@@ -3465,7 +3467,15 @@ class _CategoriesWorkspaceState extends State<_CategoriesWorkspace> {
     final data = doc.data();
     final name = (data['name'] ?? data['title'] ?? doc.id).toString().trim();
     final description = (data['description'] ?? '').toString().trim();
-    final imageUrl = (data['imageUrl'] ?? '').toString().trim();
+    final imageUrl = (data['imageUrl'] ?? data['image'] ?? '').toString().trim();
+    final lowerName = name.toLowerCase();
+    final fallbackAsset = lowerName.contains('exam')
+        ? 'assets/image/products/calculator.svg'
+        : lowerName.contains('campus') || lowerName.contains('daily')
+            ? 'assets/image/products/backpack.svg'
+            : lowerName.contains('study')
+                ? 'assets/image/products/lamp.svg'
+                : 'assets/image/products/notebook.svg';
     final imageSize = compact ? 70.0 : 78.0;
     final selected = _editingDoc?.id == doc.id;
 
@@ -3491,7 +3501,7 @@ class _CategoriesWorkspaceState extends State<_CategoriesWorkspace> {
                 child: imageUrl.isNotEmpty
                     ? AppImage(
                         source: imageUrl,
-                        fit: BoxFit.contain,
+                        fit: BoxFit.cover,
                         fallback: const Center(
                           child: Icon(Icons.category_outlined, color: _blue, size: 30),
                         ),
@@ -4361,13 +4371,34 @@ class _BundlesWorkspaceState extends State<_BundlesWorkspace> {
             ),
           ),
           const SizedBox(width: 5),
-          if (compact)
+          if (compact) ...[
             IconButton(
               tooltip: 'Refresh bundles',
               onPressed: () => setState(() => _refreshKey++),
               icon: const Icon(Icons.refresh_rounded, color: _blue),
-            )
-          else
+            ),
+            const SizedBox(width: 4),
+            FilledButton(
+              onPressed: _saving || _uploading ? null : _startAdding,
+              style: FilledButton.styleFrom(
+                backgroundColor: _blue,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 13),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                minimumSize: Size(veryNarrow ? 40 : 0, 42),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.add_rounded, size: 19),
+                  if (!veryNarrow) ...[
+                    const SizedBox(width: 5),
+                    const Text('Add'),
+                  ],
+                ],
+              ),
+            ),
+          ] else
             OutlinedButton.icon(
               onPressed: () => setState(() => _refreshKey++),
               icon: const Icon(Icons.refresh_rounded, size: 18),
@@ -4380,27 +4411,6 @@ class _BundlesWorkspaceState extends State<_BundlesWorkspace> {
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
               ),
             ),
-          const SizedBox(width: 7),
-          FilledButton(
-            onPressed: _saving || _uploading ? null : _startAdding,
-            style: FilledButton.styleFrom(
-              backgroundColor: _blue,
-              foregroundColor: Colors.white,
-              padding: EdgeInsets.symmetric(horizontal: compact ? 10 : 15, vertical: 13),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              minimumSize: Size(veryNarrow ? 40 : 0, 42),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.add_rounded, size: 19),
-                if (!veryNarrow) ...[
-                  const SizedBox(width: 5),
-                  Text(compact ? 'Add' : 'Add Bundle'),
-                ],
-              ],
-            ),
-          ),
         ],
       ),
     );
@@ -4550,7 +4560,7 @@ class _BundlesWorkspaceState extends State<_BundlesWorkspace> {
                 FilledButton.icon(
                   onPressed: _startAdding,
                   icon: const Icon(Icons.add_rounded, size: 18),
-                  label: const Text('Add Bundle'),
+                  label: const Text('Add bundle'),
                   style: FilledButton.styleFrom(
                     backgroundColor: _blue,
                     foregroundColor: Colors.white,
@@ -4639,7 +4649,15 @@ class _BundlesWorkspaceState extends State<_BundlesWorkspace> {
     final data = doc.data();
     final name = (data['name'] ?? data['title'] ?? doc.id).toString().trim();
     final description = (data['description'] ?? '').toString().trim();
-    final imageUrl = (data['imageUrl'] ?? '').toString().trim();
+    final imageUrl = (data['imageUrl'] ?? data['image'] ?? '').toString().trim();
+    final lowerName = name.toLowerCase();
+    final fallbackAsset = lowerName.contains('exam')
+        ? 'assets/image/products/calculator.svg'
+        : lowerName.contains('campus') || lowerName.contains('daily')
+            ? 'assets/image/products/backpack.svg'
+            : lowerName.contains('study')
+                ? 'assets/image/products/lamp.svg'
+                : 'assets/image/products/notebook.svg';
     final price = _formatPrice(data['price']);
     final selected = _editingDoc?.id == doc.id;
     final imageSize = compact ? 66.0 : 78.0;
@@ -4663,15 +4681,13 @@ class _BundlesWorkspaceState extends State<_BundlesWorkspace> {
                 height: imageSize,
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(color: _softBlue, borderRadius: BorderRadius.circular(13)),
-                child: imageUrl.isEmpty
-                    ? Icon(Icons.auto_awesome_mosaic_outlined, color: _blue, size: compact ? 28 : 32)
-                    : AppImage(
-                        source: imageUrl,
-                        fit: BoxFit.cover,
-                        fallback: const Center(
-                          child: Icon(Icons.broken_image_outlined, color: _blue, size: 25),
-                        ),
-                      ),
+                child: AppImage(
+                  source: imageUrl.isEmpty ? fallbackAsset : imageUrl,
+                  fit: BoxFit.cover,
+                  fallback: const Center(
+                    child: Icon(Icons.auto_awesome_mosaic_outlined, color: _blue, size: 28),
+                  ),
+                ),
               ),
               SizedBox(width: compact ? 10 : 13),
               Expanded(
@@ -5435,6 +5451,7 @@ class _OrdersWorkspaceState extends State<_OrdersWorkspace> {
   String selectedStatusFilter = 'all';
   bool mobileDetailOpen = false;
   String? updatingId;
+  int _refreshKey = 0;
 
   bool get compact => MediaQuery.sizeOf(context).width < 980;
 
@@ -5541,6 +5558,26 @@ class _OrdersWorkspaceState extends State<_OrdersWorkspace> {
               ],
             ),
           ),
+          const SizedBox(width: 8),
+          if (compactWidth)
+            IconButton(
+              tooltip: 'Refresh orders',
+              onPressed: () => setState(() => _refreshKey++),
+              icon: const Icon(Icons.refresh_rounded, color: blue),
+            )
+          else
+            OutlinedButton.icon(
+              onPressed: () => setState(() => _refreshKey++),
+              icon: const Icon(Icons.refresh_rounded, size: 18),
+              label: const Text('Refresh'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: blue,
+                backgroundColor: Colors.white,
+                side: const BorderSide(color: Color(0xFFB9D0FF)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
+                padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 14),
+              ),
+            ),
         ],
       ),
     );
@@ -5577,6 +5614,7 @@ class _OrdersWorkspaceState extends State<_OrdersWorkspace> {
 
   Widget _buildOrdersContent() {
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+        key: ValueKey('orders-refresh-$_refreshKey'),
         stream: FirebaseFirestore.instance.collection('orders').snapshots(),
         builder: (context, snapshot) {
           if (snapshot.hasError) {
@@ -5763,8 +5801,6 @@ class _OrdersWorkspaceState extends State<_OrdersWorkspace> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 18, 24, 22),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        _heading(),
-        const SizedBox(height: 17),
         _stats(statusCounts),
         const SizedBox(height: 18),
         Expanded(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -5787,8 +5823,6 @@ class _OrdersWorkspaceState extends State<_OrdersWorkspace> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
       children: [
-        _heading(),
-        const SizedBox(height: 17),
         _stats(statusCounts),
         const SizedBox(height: 22),
         Row(children: [
@@ -5904,7 +5938,7 @@ class _OrdersWorkspaceState extends State<_OrdersWorkspace> {
     return Container(
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(22), border: Border.all(color: border)),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
             Container(width: 43, height: 43, decoration: BoxDecoration(color: softBlue, borderRadius: BorderRadius.circular(14)),
@@ -6323,7 +6357,7 @@ class _OrdersWorkspaceState extends State<_OrdersWorkspace> {
 
 
 /// Shared navigation for every Campus Supply admin section.
-class AdminNavigationSidebar extends StatelessWidget {
+class AdminNavigationSidebar extends StatefulWidget {
   const AdminNavigationSidebar({
     super.key,
     required this.selectedSection,
@@ -6340,6 +6374,27 @@ class AdminNavigationSidebar extends StatelessWidget {
   final VoidCallback onSignOut;
 
   @override
+  State<AdminNavigationSidebar> createState() => _AdminNavigationSidebarState();
+}
+
+class _AdminNavigationSidebarState extends State<AdminNavigationSidebar> {
+  String? _resolvedName;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadName();
+  }
+
+  Future<void> _loadName() async {
+    final name = await AuthService.userName();
+    if (!mounted) return;
+    if (name.trim().isNotEmpty) {
+      setState(() => _resolvedName = name.trim());
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     Widget navItem(
       IconData icon,
@@ -6348,7 +6403,7 @@ class AdminNavigationSidebar extends StatelessWidget {
       VoidCallback? onTap,
       bool? forceSelected,
     }) {
-      final selected = forceSelected ?? selectedSection == section;
+      final selected = forceSelected ?? widget.selectedSection == section;
       return Padding(
         padding: const EdgeInsets.only(bottom: 5),
         child: Material(
@@ -6356,7 +6411,7 @@ class AdminNavigationSidebar extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           child: InkWell(
             borderRadius: BorderRadius.circular(12),
-            onTap: selected ? null : (onTap ?? () => onNavigate(section)),
+            onTap: selected ? null : (onTap ?? () => widget.onNavigate(section)),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
               child: Row(
@@ -6381,7 +6436,10 @@ class AdminNavigationSidebar extends StatelessWidget {
       );
     }
 
-    final safeName = adminName.trim().isEmpty ? 'Administrator' : adminName.trim();
+    final fallbackName = widget.adminName.trim().isEmpty ? 'Administrator' : widget.adminName.trim();
+    final safeName = (_resolvedName != null && _resolvedName!.isNotEmpty) ? _resolvedName! : fallbackName;
+    final compact = widget.compact;
+    final onSignOut = widget.onSignOut;
     return Container(
       constraints: const BoxConstraints(minHeight: 540),
       decoration: const BoxDecoration(
@@ -6510,6 +6568,7 @@ class _UsersWorkspaceState extends State<_UsersWorkspace> {
   String? _updatingUid;
   final TextEditingController _searchController = TextEditingController();
   String _selectedRole = 'All roles';
+  int _refreshKey = 0;
 
   @override
   void dispose() {
@@ -6614,6 +6673,26 @@ class _UsersWorkspaceState extends State<_UsersWorkspace> {
               ],
             ),
           ),
+          const SizedBox(width: 8),
+          if (compactWidth)
+            IconButton(
+              tooltip: 'Refresh users',
+              onPressed: () => setState(() => _refreshKey++),
+              icon: const Icon(Icons.refresh_rounded, color: _blue),
+            )
+          else
+            OutlinedButton.icon(
+              onPressed: () => setState(() => _refreshKey++),
+              icon: const Icon(Icons.refresh_rounded, size: 18),
+              label: const Text('Refresh'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: _blue,
+                backgroundColor: Colors.white,
+                side: const BorderSide(color: Color(0xFFB9D0FF)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
+                padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 14),
+              ),
+            ),
         ],
       ),
     );
@@ -6650,6 +6729,7 @@ class _UsersWorkspaceState extends State<_UsersWorkspace> {
 
   Widget _buildUsersContent() {
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+      key: ValueKey('users-refresh-$_refreshKey'),
       stream: FirebaseFirestore.instance.collection('users').snapshots(),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
@@ -6701,7 +6781,9 @@ class _UsersWorkspaceState extends State<_UsersWorkspace> {
           builder: (context, constraints) {
             final compact = constraints.maxWidth < 560;
             final horizontalPadding = compact ? 16.0 : 26.0;
-            final columns = constraints.maxWidth >= 760 ? 2 : 1;
+            final columns = constraints.maxWidth >= 1040
+                ? 3
+                : (constraints.maxWidth >= 700 ? 2 : 1);
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

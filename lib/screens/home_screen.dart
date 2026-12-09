@@ -82,6 +82,33 @@ class HomeScreen extends StatelessWidget {
                           );
                         }
 
+                        if (constraints.maxWidth >= 900 && categories.length <= 6) {
+                          return Row(
+                            children: [
+                              for (int i = 0; i < categories.length; i++) ...[
+                                if (i > 0) const SizedBox(width: 12),
+                                Expanded(
+                                  child: _CategoryCard(
+                                    imageUrl: (categories[i]['imageUrl'] ?? '').toString().trim(),
+                                    icon: _categoryIcon((categories[i]['name'] ?? categories[i]['slug'] ?? 'Category').toString()),
+                                    title: (categories[i]['name'] ?? categories[i]['slug'] ?? 'Category').toString(),
+                                    background: _categoryBackground(i),
+                                    accent: _categoryAccent(i),
+                                    onTap: () => Navigator.pushNamed(
+                                      context,
+                                      '/shop',
+                                      arguments: {
+                                        'category': (categories[i]['name'] ?? categories[i]['slug'] ?? 'Category').toString(),
+                                        'query': '',
+                                      },
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          );
+                        }
+
                         return SizedBox(
                           height: 138,
                           child: ListView.separated(
@@ -226,10 +253,29 @@ class HomeScreen extends StatelessWidget {
                         );
                       }
 
+                      if (constraints.maxWidth >= 900 && bundles.length <= 3) {
+                        return Padding(
+                          padding: EdgeInsets.fromLTRB(horizontal, 14, horizontal, 0),
+                          child: Row(
+                            children: [
+                              for (int i = 0; i < bundles.length; i++) ...[
+                                if (i > 0) const SizedBox(width: 16),
+                                Expanded(
+                                  child: SizedBox(
+                                    height: 300,
+                                    child: _HomeBundleCard(bundle: bundles[i]),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        );
+                      }
+
                       return Padding(
                         padding: EdgeInsets.fromLTRB(horizontal, 14, horizontal, 0),
                         child: SizedBox(
-                          height: 292,
+                          height: 300,
                           child: ListView.separated(
                             scrollDirection: Axis.horizontal,
                             itemCount: bundles.length,
@@ -242,6 +288,12 @@ class HomeScreen extends StatelessWidget {
                         ),
                       );
                     },
+                  ),
+                ),
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(horizontal, 0, horizontal, 28),
+                  sliver: const SliverToBoxAdapter(
+                    child: CustomerFooter(),
                   ),
                 ),
               ],
@@ -1507,7 +1559,7 @@ class _HomeBundleCard extends StatelessWidget {
                         : 'assets/image/products/notebook.svg';
     return AppImage(
       source: stored.isNotEmpty ? stored : fallback,
-      fit: BoxFit.contain,
+      fit: BoxFit.cover,
       fallback: const Icon(Icons.auto_awesome_rounded, color: HomeScreen.blue, size: 62),
     );
   }
@@ -1775,7 +1827,7 @@ class _FirebaseProductCard extends StatelessWidget {
                       Positioned.fill(
                         child: AppImage(
                           source: displayImageUrl,
-                          fit: BoxFit.contain,
+                          fit: BoxFit.cover,
                           fallback: const Icon(
                             Icons.inventory_2_rounded,
                             color: HomeScreen.blue,
@@ -1845,23 +1897,20 @@ class _FirebaseProductCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 4),
-                  Flexible(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 7),
-                      decoration: BoxDecoration(
-                        color: HomeScreen.softBlue,
-                        borderRadius: BorderRadius.circular(11),
-                      ),
-                      child: Text(
-                        '₹${product['price'] ?? 0}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.end,
-                        style: const TextStyle(
-                          color: HomeScreen.blue,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w900,
-                        ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: HomeScreen.softBlue,
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                    child: Text(
+                      '₹${product['price'] ?? 0}',
+                      maxLines: 1,
+                      softWrap: false,
+                      style: const TextStyle(
+                        color: HomeScreen.blue,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w900,
                       ),
                     ),
                   ),

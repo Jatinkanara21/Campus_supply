@@ -39,6 +39,7 @@ class _ContactScreenState extends State<ContactScreen> {
           'Contact',
           style: TextStyle(fontWeight: FontWeight.w900),
         ),
+        actions: CustomerBottomNav.desktopActions(context),
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
@@ -81,6 +82,7 @@ class _ContactScreenState extends State<ContactScreen> {
                       _contactCards(),
                       const SizedBox(height: 28),
                       _enquiryForm(context),
+                      const CustomerFooter(),
                     ],
                   ),
                 ),
@@ -191,11 +193,7 @@ class _ContactScreenState extends State<ContactScreen> {
   Widget _contactCards() {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 880
-            ? 3
-            : constraints.maxWidth >= 560
-                ? 2
-                : 1;
+        final columns = constraints.maxWidth >= 700 ? 3 : 1;
         const spacing = 14.0;
         final cardWidth = (constraints.maxWidth - spacing * (columns - 1)) / columns;
 
@@ -538,7 +536,12 @@ class _ContactScreenState extends State<ContactScreen> {
     return InputDecoration(
       labelText: label,
       hintText: hint,
-      prefixIcon: Icon(icon, size: 20, color: muted),
+      prefixIcon: alignLabelWithHint
+          ? Padding(
+              padding: const EdgeInsets.only(bottom: 84),
+              child: Icon(icon, size: 20, color: muted),
+            )
+          : Icon(icon, size: 20, color: muted),
       alignLabelWithHint: alignLabelWithHint,
       filled: true,
       fillColor: const Color(0xFFFCFBF8),

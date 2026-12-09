@@ -92,6 +92,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 constraints: const BoxConstraints(maxWidth: 1080),
                 child: CustomScrollView(
                   slivers: [
+                    if (CustomerBottomNav.useDesktopNav(context))
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(horizontal, 14, horizontal, 0),
+                          child: const CustomerDesktopNavBar(activeRoute: '/profile'),
+                        ),
+                      ),
                     SliverToBoxAdapter(
                       child: Padding(
                         padding: EdgeInsets.fromLTRB(horizontal, 14, horizontal, 0),
@@ -117,22 +124,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             const SizedBox(height: 12),
                             _sectionCard(
                               children: [
-                                _menuRow(
-                                  icon: Icons.inventory_2_outlined,
-                                  title: 'My Orders',
-                                  subtitle: 'View and track your orders',
-                                  tint: paleBlue,
-                                  iconColor: blue,
-                                  onTap: () => _go('/orders'),
-                                ),
-                                _menuRow(
-                                  icon: Icons.favorite_rounded,
-                                  title: 'My Wishlist',
-                                  subtitle: 'View your saved products',
-                                  tint: paleCoral,
-                                  iconColor: const Color(0xFFF06464),
-                                  onTap: () => _go('/wishlist'),
-                                ),
                                 _menuRow(
                                   icon: Icons.shopping_cart_outlined,
                                   title: 'Cart',
@@ -169,7 +160,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ],
                             ),
                             const SizedBox(height: 14),
-                            _signOutCard(),
+                            if (user == null)
+                              FilledButton.icon(
+                                onPressed: () => _go('/login'),
+                                icon: const Icon(Icons.login_rounded, size: 18),
+                                label: const Text('Sign in to your account'),
+                              )
+                            else
+                              _signOutCard(),
+                            const CustomerFooter(),
                             const SizedBox(height: 24),
                           ],
                         ),
@@ -280,46 +279,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   if (showArtwork) ...[
                     const SizedBox(width: 18),
-                    const SizedBox(
-                      width: 205,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              'Better essentials\nfor a brighter campus life',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                height: 1.4,
-                                fontStyle: FontStyle.italic,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
+                    const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Better essentials\nfor a brighter campus life',
+                          textAlign: TextAlign.right,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            height: 1.4,
+                            fontStyle: FontStyle.italic,
+                            fontWeight: FontWeight.w600,
                           ),
-                          SizedBox(width: 8),
-                          Icon(
-                            Icons.school_outlined,
-                            color: Color(0xE6FFFFFF),
-                            size: 43,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ] else if (!compact) ...[
-                    const SizedBox(width: 8),
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: const Color(0x22FFFFFF),
-                        borderRadius: BorderRadius.circular(13),
-                        border: Border.all(color: const Color(0x44FFFFFF)),
-                      ),
-                      child: const Icon(
-                        Icons.person_rounded,
-                        color: Colors.white,
-                        size: 23,
-                      ),
+                        ),
+                        SizedBox(width: 10),
+                        Icon(
+                          Icons.school_outlined,
+                          color: Color(0xE6FFFFFF),
+                          size: 40,
+                        ),
+                      ],
                     ),
                   ],
                 ],
@@ -609,14 +589,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }) {
     final title = label == 'Orders' ? 'My Orders' : 'My Wishlist';
     final subtitle = label == 'Orders' ? 'Track your orders' : 'View saved items';
+    final route = label == 'Orders' ? '/orders' : '/wishlist';
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
-      decoration: BoxDecoration(
-        color: const Color(0xFFFCFDFF),
+    return Material(
+      color: const Color(0xFFFCFDFF),
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: () => _go(route),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFDCE5F3)),
-      ),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: const Color(0xFFDCE5F3)),
+          ),
       child: Row(
         children: [
           Container(
@@ -666,6 +652,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           const Icon(Icons.chevron_right_rounded, color: muted, size: 19),
         ],
       ),
+    ),
+    ),
     );
   }
 

@@ -55,14 +55,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       backgroundColor: cream,
       appBar: AppBar(
         title: const Text('Product details'),
-        actions: [
-          IconButton(
-            tooltip: 'Cart',
-            onPressed: () => Navigator.pushNamed(context, '/cart'),
-            icon: const Icon(Icons.shopping_bag_outlined),
-          ),
-          const SizedBox(width: 6),
-        ],
+        actions: CustomerBottomNav.desktopActions(context, activeRoute: '/shop'),
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
@@ -261,22 +254,30 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(22),
-            child: AppImage(
-              source: source,
-              fit: BoxFit.contain,
-              placeholder: const Center(
-                child: SizedBox(
-                  width: 28,
-                  height: 28,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-              ),
-              fallback: const Center(
-                child: Icon(
-                  Icons.image_not_supported_outlined,
-                  color: blue,
-                  size: 76,
+            padding: const EdgeInsets.all(20),
+            child: Center(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: AspectRatio(
+                  aspectRatio: 1,
+                  child: AppImage(
+                    source: source,
+                    fit: BoxFit.cover,
+                    placeholder: const Center(
+                      child: SizedBox(
+                        width: 28,
+                        height: 28,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    ),
+                    fallback: const Center(
+                      child: Icon(
+                        Icons.image_not_supported_outlined,
+                        color: blue,
+                        size: 76,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -308,7 +309,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -326,9 +330,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
               ),
             ),
-            const Spacer(),
             if (category.isNotEmpty)
-              Flexible(
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(30),
+                  border: Border.all(color: border),
+                ),
                 child: Text(
                   category,
                   maxLines: 1,

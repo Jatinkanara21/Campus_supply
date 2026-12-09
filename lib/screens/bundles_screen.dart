@@ -19,7 +19,6 @@ class BundlesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: cream,
-      extendBody: true,
       appBar: AppBar(
         title: const Text(
           'Student Bundles',
@@ -29,14 +28,7 @@ class BundlesScreen extends StatelessWidget {
             letterSpacing: -.4,
           ),
         ),
-        actions: [
-          IconButton(
-            tooltip: 'Shop',
-            onPressed: () => Navigator.pushNamed(context, '/shop'),
-            icon: const Icon(Icons.grid_view_rounded, color: ink),
-          ),
-          const SizedBox(width: 8),
-        ],
+        actions: CustomerBottomNav.desktopActions(context, activeRoute: '/bundles'),
       ),
       body: StreamBuilder<List<Map<String, dynamic>>>(
         stream: FirestoreDatabase.instance.watchBundles(),
@@ -135,10 +127,12 @@ class BundlesScreen extends StatelessWidget {
                         const SizedBox(height: 16),
                         LayoutBuilder(
                           builder: (context, gridConstraints) {
-                            final twoColumns = gridConstraints.maxWidth >= 760;
-                            final cardWidth = twoColumns
-                                ? (gridConstraints.maxWidth - 18) / 2
-                                : gridConstraints.maxWidth;
+                            final cols = gridConstraints.maxWidth >= 980 && bundles.length >= 3
+                                ? 3
+                                : gridConstraints.maxWidth >= 680
+                                    ? 2
+                                    : 1;
+                            final cardWidth = (gridConstraints.maxWidth - 18 * (cols - 1)) / cols;
 
                             return Wrap(
                               spacing: 18,
@@ -153,6 +147,7 @@ class BundlesScreen extends StatelessWidget {
                           },
                         ),
                       ],
+                      const CustomerFooter(),
                     ],
                   );
                 },
@@ -375,8 +370,11 @@ class BundlesScreen extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 28, 14, 12),
-                  child: _bundleImage(bundle),
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: _bundleImage(bundle),
+                  ),
                 ),
                 Positioned(
                   top: 14,
@@ -590,7 +588,7 @@ class BundlesScreen extends StatelessWidget {
 
     return AppImage(
       source: stored.isNotEmpty ? stored : fallback,
-      fit: BoxFit.contain,
+      fit: BoxFit.cover,
       fallback: const Icon(
         Icons.auto_awesome_rounded,
         color: Color(0xFF9A7600),

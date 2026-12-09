@@ -61,14 +61,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
       backgroundColor: cream,
       appBar: AppBar(
         title: const Text('My orders', style: TextStyle(fontWeight: FontWeight.w900)),
-        actions: [
-          IconButton(
-            tooltip: 'Shop',
-            onPressed: () => Navigator.pushNamed(context, '/shop'),
-            icon: const Icon(Icons.add_shopping_cart_rounded),
-          ),
-          const SizedBox(width: 6),
-        ],
+        actions: CustomerBottomNav.desktopActions(context, activeRoute: '/orders'),
       ),
       body: StreamBuilder<List<Map<String, dynamic>>>(
         stream: FirestoreDatabase.instance.watchOrders(uid),
@@ -125,9 +118,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
 
                   return Center(
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 1040),
+                      constraints: const BoxConstraints(maxWidth: 880),
                       child: ListView(
-                        padding: EdgeInsets.fromLTRB(horizontal, 22, horizontal, 36),
+                        padding: EdgeInsets.fromLTRB(horizontal, 22, horizontal, 48),
                         children: [
                           _pageIntro(orders.length),
                           const SizedBox(height: 22),
@@ -135,6 +128,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                             padding: const EdgeInsets.only(bottom: 14),
                             child: _orderCard(context, order, productsById),
                           )),
+                          const CustomerFooter(),
                         ],
                       ),
                     ),

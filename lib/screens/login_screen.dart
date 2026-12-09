@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import '../widgets/customer_bottom_nav.dart';
 import '../services/auth_service.dart';
 import '../widgets/campus_logo.dart';
 
@@ -158,6 +157,13 @@ class _LoginScreenState extends State<LoginScreen> {
                           Row(children: [Expanded(child: Divider(color: sage.withValues(alpha: .35))), const Padding(padding: EdgeInsets.symmetric(horizontal: 12), child: Text('OR', style: TextStyle(color: taupe, fontSize: 10, fontWeight: FontWeight.w700))), Expanded(child: Divider(color: sage.withValues(alpha: .35)))]),
                           const SizedBox(height: 18),
                           Center(child: TextButton(onPressed: () => Navigator.pushReplacementNamed(context, '/register'), child: const Text('New here? Create an account'))),
+                          Center(
+                            child: TextButton.icon(
+                              onPressed: () => Navigator.pushNamedAndRemoveUntil(context, '/home', (_) => false),
+                              icon: const Icon(Icons.storefront_outlined, size: 16),
+                              label: const Text('Browse store'),
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -168,7 +174,6 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: const CustomerBottomNav(),
     );
   }
 
