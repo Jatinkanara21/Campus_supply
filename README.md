@@ -137,19 +137,19 @@ firestore-tests/    # Firestore security rules tests
 | :---: | :---: | :---: |
 | ![Cart](./screenshots/09_cart.png) | ![Checkout](./screenshots/10_checkout.png) | ![Payment System](./screenshots/11_payment.png) |
 
-| My Orders — History | My Orders — Full Details |
-| :---: | :---: |
-| ![My Orders History](./screenshots/12_orders_history.png) | ![My Orders Full Details](./screenshots/13_orders_details.png) |
+| Payment Confirmation | My Orders — History | My Orders — Full Details |
+| :---: | :---: | :---: |
+| ![Payment Confirmation](./screenshots/12_payment_success.png) | ![My Orders History](./screenshots/13_orders_history.png) | ![My Orders Full Details](./screenshots/14_orders_details.png) |
 
 #### 4. Profile & Information Pages
 
 | Profile | About Campus Supply |
 | :---: | :---: |
-| ![Profile](./screenshots/14_profile.png) | ![About Campus Supply](./screenshots/15_about.png) |
+| ![Profile](./screenshots/15_profile.png) | ![About Campus Supply](./screenshots/16_about.png) |
 
 | FAQ | Contact |
 | :---: | :---: |
-| ![FAQ](./screenshots/16_faq.png) | ![Contact](./screenshots/17_contact.png) |
+| ![FAQ](./screenshots/17_faq.png) | ![Contact](./screenshots/18_contact.png) |
 
 ---
 
@@ -157,15 +157,15 @@ firestore-tests/    # Firestore security rules tests
 
 | Admin Dashboard | Product Management |
 | :---: | :---: |
-| ![Admin Dashboard](./screenshots/18_admin_dashboard.png) | ![Product Management](./screenshots/19_admin_products.png) |
+| ![Admin Dashboard](./screenshots/19_admin_dashboard.png) | ![Product Management](./screenshots/20_admin_products.png) |
 
 | Category Management | Bundle Management |
 | :---: | :---: |
-| ![Category Management](./screenshots/20_admin_categories.png) | ![Bundle Management](./screenshots/21_admin_bundles.png) |
+| ![Category Management](./screenshots/21_admin_categories.png) | ![Bundle Management](./screenshots/22_admin_bundles.png) |
 
 | Order Management | User Management |
 | :---: | :---: |
-| ![Order Management](./screenshots/22_admin_orders.png) | ![User Management](./screenshots/23_admin_users.png) |
+| ![Order Management](./screenshots/23_admin_orders.png) | ![User Management](./screenshots/24_admin_users.png) |
 
 ---
 
