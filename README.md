@@ -1,87 +1,200 @@
-# Campus Supply
+# Campus Supply — Student Essentials, Simplified
 
-**Campus Supply** is a Flutter-based student supply platform designed to help university students discover and manage stationery, art, design, and other academic supplies in one place.
+<p align="center">
+  <strong>A Flutter &amp; Firebase student essentials e-commerce application with full User Side shopping flows and an Admin Side store workspace.</strong>
+</p>
 
-> Built as an independent developer project by Jatinkanara21.
+<p align="center">
+  <a href="https://jatinkanara21.github.io/Campus_supply/"><strong>Live Web App</strong></a> •
+  <a href="#user-side">User Side</a> •
+  <a href="#admin-side">Admin Side</a> •
+  <a href="#screenshots-user--admin-side">Screenshots</a> •
+  <a href="#technology-stack">Tech Stack</a> •
+  <a href="#project-structure">Project Structure</a> •
+  <a href="./Campus_Supply_Presentation.pptx">Presentation (PPTX)</a>
+</p>
 
-## Why Campus Supply?
+---
 
-University students often need different supplies for classes, assignments, projects, and creative work. Campus Supply aims to make that discovery experience simpler through a focused, student-friendly interface.
+## Overview
 
-## Current Technology
+**Campus Supply** brings college stationery, study tech, bags, and everyday campus supplies together in one cross-platform Flutter application backed by **Firebase Authentication**, **Cloud Firestore**, and **Firebase Storage**.
 
-- **Flutter / Dart** — cross-platform application
-- **Firebase Core** — Firebase initialization
-- **Firebase Authentication** — user authentication
-- **Cloud Firestore** — application data
-- **Firebase Storage** — image/file storage
-- **Google Fonts** — typography
-- **Image Picker** — image selection
-- **HTTP** — network requests
-- **Flutter SVG** — SVG asset support
+- **Live Web Deployment:** [https://jatinkanara21.github.io/Campus_supply/](https://jatinkanara21.github.io/Campus_supply/)
+- **Project Presentation:** [`./Campus_Supply_Presentation.pptx`](./Campus_Supply_Presentation.pptx)
+- **Firebase Setup Guide:** [`./FIREBASE_SETUP.md`](./FIREBASE_SETUP.md)
 
-## Current Project Structure
+---
+
+## User Side
+
+- **Onboarding & Authentication (`#/splash`, `#/login`, `#/register`):** Branded splash screen, Firebase email/password sign-in, password reset, and new student account registration.
+- **Home & Discovery (`#/home`):** Featured hero banners, global search bar, quick category tiles, *Popular this week* highlights, and curated *Student bundles*.
+- **Shop & Category Filtering (`#/shop`):** Searchable product catalog with category chips (`Bags`, `Electronics`, `Essentials`, `Stationery`, `Study Essentials`).
+- **Product Details (`#/product`):** Product overview, ratings, INR (`₹`) pricing, stock availability, quantity stepper, *Add to cart*, and *Add to wishlist*.
+- **Student Bundles (`#/bundles`):** Ready-made student kits (`Campus Daily Kit`, `Exam Ready Kit`, `Study Setup Kit`) with included-item details and package pricing.
+- **Wishlist & Cart (`#/wishlist`, `#/cart`):** Save favourite products, move saved items to the cart, adjust item quantities, and view real-time line totals and subtotals.
+- **Checkout, Demo Payment & Order Tracking (`#/checkout`, `#/orders`):** Delivery address form, order summary, order history list, expandable item/bundle breakdown, and 4-stage status progress (`Pending` → `Confirmed` → `Shipped` → `Delivered`).
+- **Profile & Information Pages (`#/profile`, `#/about`, `#/faq`, `#/contact`):** Account overview, brand story, expandable FAQ accordion, and store support details.
+
+---
+
+## Admin Side
+
+- **Admin Dashboard (`#/admin`):** Store KPI overview (`Products`, `Orders`, `Users`, `Modules`), storefront banner management, catalog seeding/demo utilities, and quick-access shortcuts.
+- **Product Management:** Search, filter by category, add, edit, and delete products with stock quantities and images.
+- **Category Management:** Create, search, and update product categories.
+- **Bundle Management:** Build and edit student bundles by selecting included products and defining package prices.
+- **Order Management:** Filter orders by status (`All`, `Pending`, `Confirmed`, `Shipped`, `Delivered`, `Cancelled`), inspect customer delivery details, and update fulfillment status.
+- **User Management:** View registered accounts, search by email, and filter/manage roles (`Admin` / `User`).
+
+---
+
+## Technology Stack
+
+| Layer | Packages / Services |
+| :--- | :--- |
+| **Framework & Language** | Flutter (`uses-material-design: true`), Dart SDK `^3.12.2` |
+| **Firebase Services** | `firebase_core`, `firebase_auth`, `cloud_firestore`, `firebase_storage`, Cloud Functions (`functions/`) |
+| **UI & Media** | `google_fonts`, `cupertino_icons`, `flutter_svg`, `image_picker`, `flutter_scene`, `vector_math` |
+| **Utilities & Storage** | `shared_preferences`, `http`, `path` |
+| **Deployment** | GitHub Pages (`.github/workflows/flutter-web.yml`), `firebase.json` |
+
+---
+
+## Project Structure
 
 ```text
 lib/
 ├── database/
+│   ├── firestore_database.dart
+│   ├── firestore_seed.dart
+│   └── local_demo_orders.dart
 ├── screens/
+│   ├── about_screen.dart
+│   ├── admin_management_screen.dart
+│   ├── admin_screen.dart
+│   ├── bundles_screen.dart
+│   ├── cart_screen.dart
+│   ├── checkout_screen.dart
+│   ├── contact_screen.dart
+│   ├── demo_payment_screen.dart
+│   ├── faq_screen.dart
+│   ├── home_screen.dart
+│   ├── login_screen.dart
+│   ├── orders_screen.dart
+│   ├── product_detail_screen.dart
+│   ├── profile_screen.dart
+│   ├── register_screen.dart
+│   ├── shop_screen.dart
+│   ├── splash_screen.dart
+│   └── wishlist_screen.dart
 ├── services/
+│   ├── auth_service.dart
+│   ├── github_image_upload_service.dart
+│   └── image_storage_service.dart
 ├── theme/
+│   └── app_theme.dart
 ├── widgets/
+│   ├── app_image.dart
+│   ├── campus_logo.dart
+│   └── customer_bottom_nav.dart
 ├── firebase_options.dart
 └── main.dart
 
-assets/
-├── image/
-└── images/
+screenshots/        # Local application screenshots (User Side & Admin Side)
+functions/          # Firebase Cloud Functions
+firestore-tests/    # Firestore security rules tests
 ```
 
-## AI Roadmap
+---
 
-A planned AI layer will use an LLM to make Campus Supply more useful for students. Potential capabilities include:
+## Screenshots (User & Admin Side)
 
-- Natural-language product discovery
-- Personalized academic-supply recommendations
-- Help finding supplies for assignments or projects
-- Conversational product/category assistance
-- Summarizing product information
-- Student-friendly explanations and guidance
+> All screenshots are stored locally in [`./screenshots/`](./screenshots/) using local relative paths.
 
-**Important:** AI integration is a planned development direction unless explicitly implemented in the current release.
+### User Side
 
-## Development Status
+#### 1. Onboarding & Authentication
 
-Campus Supply is an actively developed independent project. The repository and web deployment are being improved iteratively, including Firebase integration, image handling, UI, and web deployment.
+| Splash Screen | Login Screen | Register Screen |
+| :---: | :---: | :---: |
+| ![Splash Screen](./screenshots/01_splash.png) | ![Login Screen](./screenshots/02_login.png) | ![Register Screen](./screenshots/03_register.png) |
 
-## Links
+#### 2. Storefront & Discovery
 
-- **GitHub:** https://github.com/Jatinkanara21/Campus_supply
-- **Web demo:** https://campus-supply.vercel.app
+| Home Screen | Shop & Categories | Product Details |
+| :---: | :---: | :---: |
+| ![Home Screen](./screenshots/04_home.png) | ![Shop & Categories](./screenshots/05_shop_categories.png) | ![Product Details](./screenshots/06_product_details.png) |
+
+| Student Bundles | Wishlist |
+| :---: | :---: |
+| ![Student Bundles](./screenshots/07_student_bundles.png) | ![Wishlist](./screenshots/08_wishlist.png) |
+
+#### 3. Cart, Checkout & Order Tracking
+
+| Cart | Checkout |
+| :---: | :---: |
+| ![Cart](./screenshots/09_cart.png) | ![Checkout](./screenshots/10_checkout.png) |
+
+| My Orders — History | My Orders — Full Details |
+| :---: | :---: |
+| ![My Orders History](./screenshots/11_orders_history.png) | ![My Orders Full Details](./screenshots/12_orders_details.png) |
+
+#### 4. Profile & Information Pages
+
+| Profile | About Campus Supply |
+| :---: | :---: |
+| ![Profile](./screenshots/13_profile.png) | ![About Campus Supply](./screenshots/14_about.png) |
+
+| FAQ | Contact |
+| :---: | :---: |
+| ![FAQ](./screenshots/15_faq.png) | ![Contact](./screenshots/16_contact.png) |
+
+---
+
+### Admin Side
+
+| Admin Dashboard | Product Management |
+| :---: | :---: |
+| ![Admin Dashboard](./screenshots/17_admin_dashboard.png) | ![Product Management](./screenshots/18_admin_products.png) |
+
+| Category Management | Bundle Management |
+| :---: | :---: |
+| ![Category Management](./screenshots/19_admin_categories.png) | ![Bundle Management](./screenshots/20_admin_bundles.png) |
+
+| Order Management | User Management |
+| :---: | :---: |
+| ![Order Management](./screenshots/21_admin_orders.png) | ![User Management](./screenshots/22_admin_users.png) |
+
+---
 
 ## Running Locally
 
-Make sure Flutter is installed, then:
+1. Ensure Flutter (`^3.12.2` Dart SDK) is installed and configured.
+2. Follow [`./FIREBASE_SETUP.md`](./FIREBASE_SETUP.md) if setting up your own Firebase project (do not commit private service-account secrets).
+3. Install dependencies and run:
 
 ```bash
 flutter pub get
-flutter run
+flutter run -d chrome
 ```
 
-For a production web build:
+To create a production web build:
 
 ```bash
 flutter build web --release
 ```
 
-## Firebase
+---
 
-The project uses FlutterFire configuration for Firebase services. Do not commit private service-account credentials, API secrets, or other sensitive credentials to the repository.
+## Project Team
 
-## Future Direction
+**LJ University — Flutter Project (Group 2)**  
+**Faculty Guide:** Urvika Shah
 
-The long-term goal is to develop Campus Supply into a practical student-focused platform with reliable data, useful discovery tools, responsible AI assistance, and a polished cross-platform experience.
-
-## License
-
-This repository currently does not declare an open-source license. All rights remain with the repository owner unless a license is added.
+| Name | ID |
+| :--- | :--- |
+| Jatin Kanara | F10 |
+| Jaydeep Rathod | D51 |
+| Krish Sabalpara | D51 |
