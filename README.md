@@ -34,7 +34,7 @@
 - **Product Details (`#/product`):** Product overview, ratings, INR (`₹`) pricing, stock availability, quantity stepper, *Add to cart*, and *Add to wishlist*.
 - **Student Bundles (`#/bundles`):** Ready-made student kits (`Campus Daily Kit`, `Exam Ready Kit`, `Study Setup Kit`) with included-item details and package pricing.
 - **Wishlist & Cart (`#/wishlist`, `#/cart`):** Save favourite products, move saved items to the cart, adjust item quantities, and view real-time line totals and subtotals.
-- **Checkout, Demo Payment & Order Tracking (`#/checkout`, `#/orders`):** Delivery address form, order summary, order history list, expandable item/bundle breakdown, and 4-stage status progress (`Pending` → `Confirmed` → `Shipped` → `Delivered`).
+- **Checkout, Payment System & Order Tracking (`#/checkout`, `DemoPaymentScreen`, `#/orders`):** Delivery address form with **UPI · Demo**, **Card · Demo**, and **Cash on Delivery** options; dedicated payment screen (`DemoPaymentScreen`) with UPI ID / 16-digit card validation, simulated zero-charge safety notices, idempotency key protection, and atomic Firestore order + stock transactions; order history with expandable item/bundle breakdowns, payment status/transaction IDs, and 4-stage progress (`Pending` → `Confirmed` → `Shipped` → `Delivered`).
 - **Profile & Information Pages (`#/profile`, `#/about`, `#/faq`, `#/contact`):** Account overview, brand story, expandable FAQ accordion, and store support details.
 
 ---
@@ -131,25 +131,25 @@ firestore-tests/    # Firestore security rules tests
 | :---: | :---: |
 | ![Student Bundles](./screenshots/07_student_bundles.png) | ![Wishlist](./screenshots/08_wishlist.png) |
 
-#### 3. Cart, Checkout & Order Tracking
+#### 3. Cart, Checkout, Payment System & Order Tracking
 
-| Cart | Checkout |
-| :---: | :---: |
-| ![Cart](./screenshots/09_cart.png) | ![Checkout](./screenshots/10_checkout.png) |
+| Cart | Checkout | Payment System (UPI / Card Demo) |
+| :---: | :---: | :---: |
+| ![Cart](./screenshots/09_cart.png) | ![Checkout](./screenshots/10_checkout.png) | ![Payment System](./screenshots/11_payment.png) |
 
 | My Orders — History | My Orders — Full Details |
 | :---: | :---: |
-| ![My Orders History](./screenshots/11_orders_history.png) | ![My Orders Full Details](./screenshots/12_orders_details.png) |
+| ![My Orders History](./screenshots/12_orders_history.png) | ![My Orders Full Details](./screenshots/13_orders_details.png) |
 
 #### 4. Profile & Information Pages
 
 | Profile | About Campus Supply |
 | :---: | :---: |
-| ![Profile](./screenshots/13_profile.png) | ![About Campus Supply](./screenshots/14_about.png) |
+| ![Profile](./screenshots/14_profile.png) | ![About Campus Supply](./screenshots/15_about.png) |
 
 | FAQ | Contact |
 | :---: | :---: |
-| ![FAQ](./screenshots/15_faq.png) | ![Contact](./screenshots/16_contact.png) |
+| ![FAQ](./screenshots/16_faq.png) | ![Contact](./screenshots/17_contact.png) |
 
 ---
 
@@ -157,15 +157,15 @@ firestore-tests/    # Firestore security rules tests
 
 | Admin Dashboard | Product Management |
 | :---: | :---: |
-| ![Admin Dashboard](./screenshots/17_admin_dashboard.png) | ![Product Management](./screenshots/18_admin_products.png) |
+| ![Admin Dashboard](./screenshots/18_admin_dashboard.png) | ![Product Management](./screenshots/19_admin_products.png) |
 
 | Category Management | Bundle Management |
 | :---: | :---: |
-| ![Category Management](./screenshots/19_admin_categories.png) | ![Bundle Management](./screenshots/20_admin_bundles.png) |
+| ![Category Management](./screenshots/20_admin_categories.png) | ![Bundle Management](./screenshots/21_admin_bundles.png) |
 
 | Order Management | User Management |
 | :---: | :---: |
-| ![Order Management](./screenshots/21_admin_orders.png) | ![User Management](./screenshots/22_admin_users.png) |
+| ![Order Management](./screenshots/22_admin_orders.png) | ![User Management](./screenshots/23_admin_users.png) |
 
 ---
 
