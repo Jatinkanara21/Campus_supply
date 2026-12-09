@@ -88,75 +88,77 @@ class FaqScreen extends StatelessWidget {
                         final index = entry.key;
                         final faq = entry.value;
 
-                        return Container(
-                          margin: const EdgeInsets.only(bottom: 10),
-                          clipBehavior: Clip.antiAlias,
-                          decoration: BoxDecoration(
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Material(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(17),
-                            border: Border.all(color: border),
-                          ),
-                          child: Theme(
-                            data: Theme.of(context).copyWith(
-                              dividerColor: Colors.transparent,
-                              splashColor: paleBlue,
-                              highlightColor: const Color(0x10DCE8FF),
+                            clipBehavior: Clip.antiAlias,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(17),
+                              side: const BorderSide(color: border),
                             ),
-                            child: ExpansionTile(
-                              key: PageStorageKey<String>('faq-$index'),
-                              tilePadding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 5,
+                            child: Theme(
+                              data: Theme.of(context).copyWith(
+                                dividerColor: Colors.transparent,
+                                splashColor: paleBlue,
+                                highlightColor: const Color(0x10DCE8FF),
                               ),
-                              childrenPadding: const EdgeInsets.fromLTRB(
-                                16,
-                                0,
-                                18,
-                                18,
-                              ),
-                              iconColor: blue,
-                              collapsedIconColor: muted,
-                              leading: Container(
-                                width: 35,
-                                height: 35,
-                                decoration: BoxDecoration(
-                                  color: paleBlue,
-                                  borderRadius: BorderRadius.circular(11),
+                              child: ExpansionTile(
+                                key: PageStorageKey<String>('faq-$index'),
+                                tilePadding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 5,
                                 ),
-                                alignment: Alignment.center,
-                                child: Text(
-                                  (index + 1).toString().padLeft(2, '0'),
-                                  style: const TextStyle(
-                                    color: blue,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w900,
+                                childrenPadding: const EdgeInsets.fromLTRB(
+                                  16,
+                                  0,
+                                  18,
+                                  18,
+                                ),
+                                iconColor: blue,
+                                collapsedIconColor: muted,
+                                leading: Container(
+                                  width: 35,
+                                  height: 35,
+                                  decoration: BoxDecoration(
+                                    color: paleBlue,
+                                    borderRadius: BorderRadius.circular(11),
                                   ),
-                                ),
-                              ),
-                              title: Text(
-                                faq.$1,
-                                style: const TextStyle(
-                                  color: ink,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              children: [
-                                Align(
-                                  alignment: Alignment.centerLeft,
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(left: 46),
-                                    child: Text(
-                                      faq.$2,
-                                      style: const TextStyle(
-                                        color: muted,
-                                        fontSize: 13,
-                                        height: 1.6,
-                                      ),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    (index + 1).toString().padLeft(2, '0'),
+                                    style: const TextStyle(
+                                      color: blue,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w900,
                                     ),
                                   ),
                                 ),
-                              ],
+                                title: Text(
+                                  faq.$1,
+                                  style: const TextStyle(
+                                    color: ink,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                children: [
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(left: 46),
+                                      child: Text(
+                                        faq.$2,
+                                        style: const TextStyle(
+                                          color: muted,
+                                          fontSize: 13,
+                                          height: 1.6,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         );

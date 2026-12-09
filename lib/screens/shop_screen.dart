@@ -137,11 +137,7 @@ class _ShopScreenState extends State<ShopScreen> {
 
               return LayoutBuilder(
                 builder: (context, constraints) {
-                  final columns = constraints.maxWidth >= 1050
-                      ? 4
-                      : constraints.maxWidth >= 700
-                          ? 3
-                          : 2;
+                  final columns = constraints.maxWidth >= 1050 ? 4 : 2;
                   final pageWidth = constraints.maxWidth > 1240 ? 1240.0 : constraints.maxWidth;
                   final horizontal = constraints.maxWidth >= 760 ? 28.0 : 16.0;
 

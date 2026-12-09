@@ -138,7 +138,7 @@ class WishlistScreen extends StatelessWidget {
                         crossAxisCount: columns,
                         crossAxisSpacing: 14,
                         mainAxisSpacing: 14,
-                        mainAxisExtent: columns == 1 ? 156 : 272,
+                        mainAxisExtent: columns == 1 ? 156 : 312,
                       ),
                       itemBuilder: (context, index) {
                         final wish = wishes[index];
@@ -292,7 +292,7 @@ class WishlistScreen extends StatelessWidget {
       ),
       child: AppImage(
         source: image,
-        fit: BoxFit.cover,
+        fit: BoxFit.contain,
         fallback: const Center(
           child: Icon(Icons.inventory_2_rounded, color: blue, size: 34),
         ),
@@ -441,9 +441,9 @@ class WishlistScreen extends StatelessWidget {
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(child: imageArea),
+                Expanded(flex: 5, child: imageArea),
                 const SizedBox(height: 12),
-                Expanded(flex: 2, child: details),
+                Expanded(flex: 4, child: details),
               ],
             )
           : Row(

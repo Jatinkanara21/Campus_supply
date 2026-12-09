@@ -210,13 +210,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: Stack(
             children: [
               Positioned(
-                right: -48,
-                top: -62,
+                left: -40,
+                bottom: -75,
                 child: Container(
-                  width: 170,
-                  height: 170,
+                  width: 150,
+                  height: 150,
                   decoration: const BoxDecoration(
-                    color: Color(0x14FFFFFF),
+                    color: Color(0x10FFFFFF),
                     shape: BoxShape.circle,
                   ),
                 ),
