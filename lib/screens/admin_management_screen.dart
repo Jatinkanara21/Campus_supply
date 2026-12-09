@@ -567,14 +567,6 @@ class AdminManagementScreen extends StatelessWidget {
     }
 
     final imageUrl = (data['imageUrl'] ?? data['image'] ?? '').toString().trim();
-    final lowerName = name.toLowerCase();
-    final fallbackAsset = lowerName.contains('exam')
-        ? 'assets/image/products/calculator.svg'
-        : lowerName.contains('campus') || lowerName.contains('daily')
-            ? 'assets/image/products/backpack.svg'
-            : lowerName.contains('study')
-                ? 'assets/image/products/lamp.svg'
-                : 'assets/image/products/notebook.svg';
     final role = (data['role'] ?? 'user').toString().toLowerCase();
     final status = (data['status'] ?? 'pending').toString();
     final rating = (data['rating'] ?? '').toString();
@@ -2148,14 +2140,6 @@ class _ProductsWorkspaceState extends State<_ProductsWorkspace> {
     final rawCategory = (data['category'] ?? 'General').toString().trim();
     final category = rawCategory.isEmpty ? 'General' : rawCategory;
     final imageUrl = (data['imageUrl'] ?? data['image'] ?? '').toString().trim();
-    final lowerName = name.toLowerCase();
-    final fallbackAsset = lowerName.contains('exam')
-        ? 'assets/image/products/calculator.svg'
-        : lowerName.contains('campus') || lowerName.contains('daily')
-            ? 'assets/image/products/backpack.svg'
-            : lowerName.contains('study')
-                ? 'assets/image/products/lamp.svg'
-                : 'assets/image/products/notebook.svg';
     final stock = int.tryParse((data['stock'] ?? 0).toString()) ?? 0;
     final selected = _editingDoc?.id == doc.id;
     final imageSize = compact ? 66.0 : 78.0;
@@ -3468,14 +3452,6 @@ class _CategoriesWorkspaceState extends State<_CategoriesWorkspace> {
     final name = (data['name'] ?? data['title'] ?? doc.id).toString().trim();
     final description = (data['description'] ?? '').toString().trim();
     final imageUrl = (data['imageUrl'] ?? data['image'] ?? '').toString().trim();
-    final lowerName = name.toLowerCase();
-    final fallbackAsset = lowerName.contains('exam')
-        ? 'assets/image/products/calculator.svg'
-        : lowerName.contains('campus') || lowerName.contains('daily')
-            ? 'assets/image/products/backpack.svg'
-            : lowerName.contains('study')
-                ? 'assets/image/products/lamp.svg'
-                : 'assets/image/products/notebook.svg';
     final imageSize = compact ? 70.0 : 78.0;
     final selected = _editingDoc?.id == doc.id;
 
